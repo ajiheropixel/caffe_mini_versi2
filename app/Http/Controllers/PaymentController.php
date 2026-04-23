@@ -24,12 +24,17 @@ class PaymentController extends Controller
         
         $pesanan = Pesanan::where('kode_pesanan', $request->kode)->first();
         
+        if(!$pesanan) {
+            return back()->with('error', 'Pesanan tidak ditemukan!');
+        }
+        
         if($request->jumlah_bayar < $pesanan->total) {
             return back()->with('error', 'Jumlah bayar kurang!');
         }
         
         $kembalian = $request->jumlah_bayar - $pesanan->total;
         
+        // Simpan pembayaran
         Pembayaran::create([
             'kode_pesanan' => $request->kode,
             'metode' => $request->metode,
@@ -37,6 +42,7 @@ class PaymentController extends Controller
             'kembalian' => $kembalian
         ]);
         
+        // Update status pesanan
         $pesanan->update(['status' => 'dibayar']);
         
         return redirect()->route('nota', $request->kode)->with('success', 'Pembayaran berhasil!');

@@ -1,7 +1,10 @@
 @extends('layouts.admin')
 
 @section('content')
-    <h1 class="text-2xl font-bold mb-6">Dashboard Admin</h1>
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold">📊 Dashboard Admin</h1>
+        <div class="text-sm text-gray-500">{{ now()->format('d F Y H:i') }}</div>
+    </div>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div class="bg-blue-100 p-4 rounded-lg text-center">
@@ -23,7 +26,7 @@
     </div>
 
     <div class="border-t pt-4">
-        <h2 class="font-bold mb-4">Pesanan Terbaru</h2>
+        <h2 class="font-bold mb-4">📋 Pesanan Terbaru</h2>
         <table class="w-full">
             <thead class="bg-gray-100">
                 <tr>
@@ -44,5 +47,16 @@
                 @endforeach
             </tbody>
         </table>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <a href="{{ route('admin.menu.index') }}"
+            class="bg-blue-600 text-white p-4 rounded-lg text-center hover:bg-blue-700 transition">
+            🍽️ Kelola Menu
+        </a>
+        <a href="{{ route('admin.tables.index') }}"
+            class="bg-green-600 text-white p-4 rounded-lg text-center hover:bg-green-700 transition">
+            🪑 Kelola Meja
+        </a>
     </div>
 @endsection

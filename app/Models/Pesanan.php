@@ -12,4 +12,9 @@ class Pesanan extends Model
     {
         return $this->hasMany(DetailPesanan::class, 'kode_pesanan', 'kode_pesanan');
     }
+    
+    public function pembayaran()
+    {
+        return $this->hasOne(Pembayaran::class, 'kode_pesanan', 'kode_pesanan');
+    }
 }
